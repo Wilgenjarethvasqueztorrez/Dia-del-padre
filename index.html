@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día del Padre - Celebración</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100%;
+      height: 100vh;
+      background: radial-gradient(circle at 20% 10%, #345889, #051226 25%, #020610 55%, #02040a 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .galaxy {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 40% 20%, rgba(143, 183, 255, 0.18), transparent 18%),
+        radial-gradient(circle at 68% 30%, rgba(171, 222, 255, 0.12), transparent 16%),
+        radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.08), transparent 24%),
+        radial-gradient(circle at 30% 72%, rgba(204, 225, 255, 0.1), transparent 22%);
+      opacity: 1;
+      pointer-events: none;
+      background-blend-mode: screen;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+      animation: twinkle 4s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .decor-icon {
+      position: absolute;
+      font-size: 36px;
+      opacity: 0.95;
+      animation: spinFloat 8s ease-in-out infinite;
+    }
+
+    @keyframes spinFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-25px) rotate(15deg);
+      }
+    }
+
+    /* Gallos y Motos flotantes */
+    .icon-container {
+      position: absolute;
+      animation: float 6s ease-in-out infinite;
+      font-size: 60px;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-40px) rotate(5deg);
+      }
+    }
+
+    /* Texto */
+    .title {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #fff;
+      z-index: 5;
+      animation: fadeInScale 2s ease-out;
+    }
+
+    .title h1 {
+      font-size: 56px;
+      margin-bottom: 10px;
+      color: #f4c842;
+      text-shadow: 0 0 30px rgba(244, 200, 66, 0.6), 0 0 60px rgba(244, 200, 66, 0.3);
+      font-family: 'Georgia', serif;
+      letter-spacing: 2px;
+    }
+
+    .title p {
+      font-size: 28px;
+      color: #4da6ff;
+      text-shadow: 0 0 15px rgba(77, 166, 255, 0.7);
+      margin-top: 15px;
+      letter-spacing: 1px;
+    }
+
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .accent-icons {
+      position: absolute;
+      color: #f4c842;
+      font-size: 24px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .extra-icon {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.9;
+      animation: drift 6.5s ease-in-out infinite alternate;
+    }
+
+    .hero-panel {
+      position: absolute;
+      left: 50%;
+      bottom: 6%;
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 16px;
+      width: min(92%, 1100px);
+      z-index: 5;
+      animation: fadeInScale 1s ease-out 0.6s both;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 18px 20px;
+      color: #f0f8ff;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22);
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .info-card span {
+      font-size: 36px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .info-card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .info-card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="galaxy"></div>
+    <div class="stars" id="stars"></div>
+    <!-- Gallos y Motos flotantes -->
+    <div id="icons-container"></div>
+
+    <!-- Título -->
+    <div class="title">
+      <h1>¡Feliz Día del Padre!</h1>
+      <p>Norvin Jose Vasquez Montoya 🏁</p>
+    </div>
+
+    <!-- Panel informativo -->
+    <div class="hero-panel" id="hero-panel"></div>
+
+    <!-- Iconos de acentuación -->
+    <div id="accent-icons-container"></div>
+    <div id="extra-icons-container"></div>
+    <div id="decor-icons-container"></div>
+  </div>
+
+  <script>
+    // Generar estrellas de fondo
+    function generateStars() {
+      const starsContainer = document.getElementById('stars');
+      const starCount = 120;
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 4 + 's';
+        star.style.transform = `scale(${Math.random() * 1.2 + 0.5})`;
+        starsContainer.appendChild(star);
+      }
+    }
+
+    // Generar gallos y motos flotantes
+    function generateIcons() {
+      const container = document.getElementById('icons-container');
+      const icons = ['🐓', '🏍️', '🐓', '🏍️', '🐓', '🏍️', '🐓', '🏍️'];
+      const positions = [
+        { left: '15%', top: '25%' },
+        { left: '20%', top: '35%' },
+        { left: '10%', top: '45%' },
+        { right: '15%', top: '30%' },
+        { right: '20%', top: '40%' },
+        { right: '10%', top: '50%' },
+        { left: '50%', top: '20%' },
+        { left: '55%', top: '35%' }
+      ];
+
+      positions.forEach((pos, index) => {
+        const iconDiv = document.createElement('div');
+        iconDiv.className = 'icon-container';
+        iconDiv.textContent = icons[index];
+        iconDiv.style.left = pos.left;
+        iconDiv.style.top = pos.top;
+        iconDiv.style.animationDelay = (index * 0.5) + 's';
+        iconDiv.style.opacity = '0.9';
+        container.appendChild(iconDiv);
+      });
+    }
+
+    // Generar iconos de acentuación
+    function generateAccentIcons() {
+      const container = document.getElementById('accent-icons-container');
+      const accentCount = 6;
+
+      for (let i = 0; i < accentCount; i++) {
+        const icon = document.createElement('div');
+        icon.className = 'accent-icons';
+        icon.textContent = i % 2 === 0 ? '🐓' : '🏍️';
+        icon.style.left = Math.random() * 80 + 10 + '%';
+        icon.style.top = Math.random() * 60 + 20 + '%';
+        icon.style.animationDelay = (i * 0.4) + 's';
+        container.appendChild(icon);
+      }
+    }
+
+    // Generar decoraciones extra del Día del Padre
+    function generateDecorIcons() {
+      const container = document.getElementById('decor-icons-container');
+      const icons = ['🎖️', '🛠️', '👔', '🥇', '💼', '🕶️'];
+      const positions = [
+        { left: '12%', top: '18%' },
+        { left: '78%', top: '22%' },
+        { left: '18%', top: '70%' },
+        { left: '72%', top: '62%' },
+        { left: '40%', top: '12%' },
+        { left: '50%', top: '78%' }
+      ];
+
+      icons.forEach((iconText, index) => {
+        const icon = document.createElement('div');
+        icon.className = 'decor-icon';
+        icon.textContent = iconText;
+        icon.style.left = positions[index].left;
+        icon.style.top = positions[index].top;
+        icon.style.animationDelay = (index * 0.6) + 's';
+        container.appendChild(icon);
+      });
+    }
+
+    // Generar tarjetas de información adicionales
+    function generateHeroCards() {
+      const container = document.getElementById('hero-panel');
+      const cards = [
+        { icon: '🐓', title: 'Tradición de Campeón', text: 'Gallos, orgullo y el sabor de las raíces.' },
+        { icon: '🏍️', title: 'Ruta Infinita', text: 'Velocidad, libertad y noches inolvidables.' },
+        { icon: '🧱', title: 'Paz del Campo', text: 'Campo sólido, fuerza y calma para el alma.' }
+      ];
+
+      cards.forEach(cardData => {
+        const card = document.createElement('div');
+        card.className = 'info-card';
+        card.innerHTML = `
+          <span>${cardData.icon}</span>
+          <h2>${cardData.title}</h2>
+          <p>${cardData.text}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Generar iconos extra flotantes
+    function generateExtraIcons() {
+      const container = document.getElementById('extra-icons-container');
+      const icons = ['🐄', '🧱', '🧢', '🌾', '🏆'];
+      const positions = [
+        { left: '8%', top: '55%' },
+        { left: '82%', top: '55%' },
+        { left: '60%', top: '15%' },
+        { left: '25%', top: '70%' },
+        { left: '50%', top: '85%' }
+      ];
+
+      icons.forEach((iconText, index) => {
+        const icon = document.createElement('div');
+        icon.className = 'extra-icon';
+        icon.textContent = iconText;
+        icon.style.left = positions[index].left;
+        icon.style.top = positions[index].top;
+        icon.style.animationDelay = (index * 0.45) + 's';
+        container.appendChild(icon);
+      });
+    }
+
+    // Inicializar animaciones
+    generateStars();
+    generateIcons();
+    generateAccentIcons();
+    generateDecorIcons();
+    generateHeroCards();
+    generateExtraIcons();
+  </script>
+</body>
+
+</html>
