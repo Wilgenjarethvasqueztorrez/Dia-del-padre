@@ -150,7 +150,7 @@
       color: #ffd873;
       opacity: 0.88;
       letter-spacing: 0.06em;
-      animation: fadeInStaggered 0.8s ease-out 0.2s both;
+      animation: bannerFloat 1.8s ease-in-out 0.3s both infinite alternate;
     }
 
     .headline {
@@ -165,7 +165,7 @@
       text-transform: uppercase;
       color: #ffb703;
       text-shadow: 0 0 30px rgba(255, 183, 3, 0.4);
-      animation: slideDownFade 0.8s ease-out 0.1s both;
+      animation: slideDownFade 0.8s ease-out 0.1s both, glowPulse 3s ease-in-out 0.2s infinite alternate;
     }
 
     .headline p {
@@ -173,6 +173,24 @@
       margin-top: 16px;
       color: #d4d4d4;
       animation: fadeInStaggered 0.8s ease-out 0.3s both;
+    }
+
+    @keyframes bannerFloat {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes glowPulse {
+      from {
+        text-shadow: 0 0 20px rgba(255, 183, 3, 0.35), 0 0 30px rgba(255, 183, 3, 0.2);
+      }
+      to {
+        text-shadow: 0 0 45px rgba(255, 204, 90, 0.55), 0 0 70px rgba(255, 183, 3, 0.32);
+      }
     }
 
     .name-card {
@@ -265,6 +283,28 @@
       box-shadow: inset 0 0 20px rgba(255, 183, 3, 0.05);
       text-align: center;
       color: #f5f4f3;
+      transform: translateY(18px);
+      opacity: 0;
+      animation: popUp 0.85s ease-out forwards;
+    }
+
+    .section-card:nth-child(1) {
+      animation-delay: 0.35s;
+    }
+
+    .section-card:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes popUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .section-card span {
@@ -291,17 +331,53 @@
       position: fixed;
       font-size: 38px;
       opacity: 0.9;
-      animation: float 9s ease-in-out infinite, floatInLeft 1s ease-out 0.5s both;
+      animation: float 9s ease-in-out infinite, floatInLeft 1s ease-out 0.5s both, wiggle 10s ease-in-out infinite alternate;
       z-index: 3;
     }
 
-    .decor-icon:nth-child(1) { top: 18%; left: 8%; }
-    .decor-icon:nth-child(2) { top: 28%; right: 10%; }
-    .decor-icon:nth-child(3) { bottom: 16%; left: 12%; }
+    .decor-icon:nth-child(1) { top: 18%; left: 8%; animation-delay: 0s; }
+    .decor-icon:nth-child(2) { top: 28%; right: 10%; animation-delay: 1.4s; }
+    .decor-icon:nth-child(3) { bottom: 16%; left: 12%; animation-delay: 0.7s; }
+    .decor-icon:nth-child(4) { top: 58%; right: 6%; animation-delay: 2.2s; }
 
     @keyframes float {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-20px) rotate(12deg); }
+      50% { transform: translateY(-22px) rotate(10deg); }
+    }
+
+    @keyframes wiggle {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-6deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    .shooting-star {
+      position: fixed;
+      top: 10%;
+      left: -20%;
+      width: 180px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.95), rgba(255,255,255,0));
+      filter: blur(2px);
+      opacity: 0;
+      transform: rotate(-24deg) translateX(0);
+      animation: shootingStar 3.5s ease-in-out infinite 1.5s;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes shootingStar {
+      0% {
+        opacity: 0;
+        transform: translateX(0) rotate(-24deg) scaleX(0.2);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(140vw) translateY(16vh) rotate(-24deg) scaleX(1);
+      }
     }
 
     @media (max-width: 840px) {
@@ -317,6 +393,7 @@
 <body>
   <div class="night-sky"></div>
   <div class="stars" id="stars"></div>
+  <div class="shooting-star"></div>
   <div class="decor-icon">🎖️</div>
   <div class="decor-icon">👔</div>
   <div class="decor-icon">🏍️</div>
